@@ -156,7 +156,6 @@ def load(jwt):
     if isinstance(jwt, text_type):
         jwt = jwt.encode('utf-8')
     try:
-        signing_input, crypto_segment = jwt.rsplit(b'.', 1)
         header_segment, payload_segment = signing_input.split(b'.', 1)
     except ValueError:
         raise DecodeError('Not enough segments')
