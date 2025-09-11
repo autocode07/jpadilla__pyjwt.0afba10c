@@ -165,10 +165,6 @@ def load(jwt):
         header_data = base64url_decode(header_segment)
     except (TypeError, binascii.Error):
         raise DecodeError('Invalid header padding')
-    try:
-        header = json.loads(header_data.decode('utf-8'))
-    except ValueError as e:
-        raise DecodeError('Invalid header string: %s' % e)
     if not isinstance(header, Mapping):
         raise DecodeError('Invalid header string: must be a json object')
 
@@ -176,10 +172,6 @@ def load(jwt):
         payload_data = base64url_decode(payload_segment)
     except (TypeError, binascii.Error):
         raise DecodeError('Invalid payload padding')
-    try:
-        payload = json.loads(payload_data.decode('utf-8'))
-    except ValueError as e:
-        raise DecodeError('Invalid payload string: %s' % e)
     if not isinstance(payload, Mapping):
         raise DecodeError('Invalid payload string: must be a json object')
 
