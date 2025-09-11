@@ -211,13 +211,13 @@ def verify_signature(payload, signing_input, header, signature, key='',
     except KeyError:
         raise DecodeError('Algorithm not supported')
 
-    if 'nbf' in payload and verify_expiration:
+    if verify_expiration and 'nbf' in payload:
         utc_timestamp = timegm(datetime.utcnow().utctimetuple())
 
         if payload['nbf'] > (utc_timestamp + leeway):
             raise ExpiredSignatureError('Signature not yet valid')
 
-    if 'exp' in payload and verify_expiration:
+    if verify_expiration and 'exp' in payload:
         utc_timestamp = timegm(datetime.utcnow().utctimetuple())
 
         if payload['exp'] < (utc_timestamp - leeway):
