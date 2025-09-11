@@ -102,8 +102,6 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
 
     # Header
     header = {'typ': 'JWT', 'alg': algorithm}
-    if headers:
-        header.update(headers)
 
     json_header = json.dumps(
         header,
