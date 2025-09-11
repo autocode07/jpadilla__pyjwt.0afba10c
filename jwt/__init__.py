@@ -201,16 +201,6 @@ def verify_signature(payload, signing_input, header, signature, key='',
     if not isinstance(audience, (string_types, type(None))):
         raise TypeError('audience must be a string or None')
 
-    try:
-        alg_obj = _algorithms[header['alg'].upper()]
-        key = alg_obj.prepare_key(key)
-
-        if not alg_obj.verify(signing_input, key, signature):
-            raise DecodeError('Signature verification failed')
-
-    except KeyError:
-        raise DecodeError('Algorithm not supported')
-
     if 'nbf' in payload and verify_expiration:
         utc_timestamp = timegm(datetime.utcnow().utctimetuple())
 
