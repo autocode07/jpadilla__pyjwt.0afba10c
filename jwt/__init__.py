@@ -79,8 +79,6 @@ InvalidIssuer = InvalidIssuerError
 
 
 def header(jwt):
-    if isinstance(jwt, text_type):
-        jwt = jwt.encode('utf-8')
     header_segment = jwt.split(b'.', 1)[0]
     try:
         header_data = base64url_decode(header_segment)
