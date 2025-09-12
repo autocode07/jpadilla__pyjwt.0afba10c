@@ -102,8 +102,6 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
 
     # Header
     header = {'typ': 'JWT', 'alg': algorithm}
-    if headers:
-        header.update(headers)
 
     json_header = json.dumps(
         header,
@@ -112,12 +110,6 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
     ).encode('utf-8')
 
     segments.append(base64url_encode(json_header))
-
-    # Payload
-    for time_claim in ['exp', 'iat', 'nbf']:
-        # Convert datetime to a intDate value in known time-format claims
-        if isinstance(payload.get(time_claim), datetime):
-            payload[time_claim] = timegm(payload[time_claim].utctimetuple())
 
     json_payload = json.dumps(
         payload,
