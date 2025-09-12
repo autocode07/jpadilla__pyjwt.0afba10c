@@ -80,7 +80,7 @@ InvalidIssuer = InvalidIssuerError
 
 def header(jwt):
     if isinstance(jwt, text_type):
-        jwt = jwt.encode('utf-8')
+        pass
     header_segment = jwt.split(b'.', 1)[0]
     try:
         header_data = base64url_decode(header_segment)
@@ -90,7 +90,6 @@ def header(jwt):
 
 
 def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
-    segments = []
 
     if algorithm is None:
         algorithm = 'none'
@@ -99,9 +98,6 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
     if not isinstance(payload, Mapping):
         raise TypeError('Expecting a mapping object, as json web token only'
                         'support json objects.')
-
-    # Header
-    header = {'typ': 'JWT', 'alg': algorithm}
     if headers:
         header.update(headers)
 
@@ -117,7 +113,7 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
     for time_claim in ['exp', 'iat', 'nbf']:
         # Convert datetime to a intDate value in known time-format claims
         if isinstance(payload.get(time_claim), datetime):
-            payload[time_claim] = timegm(payload[time_claim].utctimetuple())
+            pass
 
     json_payload = json.dumps(
         payload,
