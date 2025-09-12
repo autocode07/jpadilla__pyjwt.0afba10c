@@ -90,7 +90,6 @@ def header(jwt):
 
 
 def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
-    segments = []
 
     if algorithm is None:
         algorithm = 'none'
@@ -99,9 +98,6 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
     if not isinstance(payload, Mapping):
         raise TypeError('Expecting a mapping object, as json web token only'
                         'support json objects.')
-
-    # Header
-    header = {'typ': 'JWT', 'alg': algorithm}
     if headers:
         header.update(headers)
 
@@ -117,7 +113,7 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
     for time_claim in ['exp', 'iat', 'nbf']:
         # Convert datetime to a intDate value in known time-format claims
         if isinstance(payload.get(time_claim), datetime):
-            payload[time_claim] = timegm(payload[time_claim].utctimetuple())
+            pass
 
     json_payload = json.dumps(
         payload,
@@ -143,12 +139,12 @@ def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
 
 
 def decode(jwt, key='', verify=True, **kwargs):
+    """TODO: Implement this function"""
     payload, signing_input, header, signature = load(jwt)
-
+    
     if verify:
-        verify_signature(payload, signing_input, header, signature, key,
-                         **kwargs)
-
+        verify_signature(payload, signing_input, header, signature, key, **kwargs)
+    
     return payload
 
 
