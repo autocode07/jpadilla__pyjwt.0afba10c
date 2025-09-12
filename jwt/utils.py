@@ -11,4 +11,5 @@ def base64url_decode(input):
 
 
 def base64url_encode(input):
-    return base64.urlsafe_b64encode(input).replace(b'=', b'')
+    """TODO: Implement this function"""
+    pass
