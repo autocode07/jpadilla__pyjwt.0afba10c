@@ -133,7 +133,7 @@ if has_crypto:
                 padding.PKCS1v15(),
                 self.hash_alg
             )
-
+    
             signer.update(msg)
             return signer.finalize()
 

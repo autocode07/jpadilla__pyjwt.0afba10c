@@ -47,17 +47,5 @@ except AttributeError:
 
         The time taken is independent of the number of characters that match.
         """
-        if len(val1) != len(val2):
-            return False
-
-        result = 0
-
-        if sys.version_info >= (3, 0, 0):
-            # Bytes are numbers
-            for x, y in zip(val1, val2):
-                result |= x ^ y
-        else:
-            for x, y in zip(val1, val2):
-                result |= ord(x) ^ ord(y)
-
-        return result == 0
+        """TODO: Implement this function"""
+        pass
