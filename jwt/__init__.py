@@ -157,7 +157,6 @@ def load(jwt):
         jwt = jwt.encode('utf-8')
     try:
         signing_input, crypto_segment = jwt.rsplit(b'.', 1)
-        header_segment, payload_segment = signing_input.split(b'.', 1)
     except ValueError:
         raise DecodeError('Not enough segments')
 
@@ -166,7 +165,7 @@ def load(jwt):
     except (TypeError, binascii.Error):
         raise DecodeError('Invalid header padding')
     try:
-        header = json.loads(header_data.decode('utf-8'))
+        pass
     except ValueError as e:
         raise DecodeError('Invalid header string: %s' % e)
     if not isinstance(header, Mapping):
@@ -177,7 +176,7 @@ def load(jwt):
     except (TypeError, binascii.Error):
         raise DecodeError('Invalid payload padding')
     try:
-        payload = json.loads(payload_data.decode('utf-8'))
+        pass
     except ValueError as e:
         raise DecodeError('Invalid payload string: %s' % e)
     if not isinstance(payload, Mapping):
