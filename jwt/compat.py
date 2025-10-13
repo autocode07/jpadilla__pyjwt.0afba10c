@@ -25,16 +25,8 @@ except ImportError:
 
 
 def timedelta_total_seconds(delta):
-    try:
-        delta.total_seconds
-    except AttributeError:
-        # On Python 2.6, timedelta instances do not have
-        # a .total_seconds() method.
-        total_seconds = delta.days * 24 * 60 * 60 + delta.seconds
-    else:
-        total_seconds = delta.total_seconds()
-
-    return total_seconds
+    """TODO: Implement this function"""
+    return delta.days * 86400 + delta.seconds + delta.microseconds / 1e6
 
 
 try:
