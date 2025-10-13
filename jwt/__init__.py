@@ -153,8 +153,6 @@ def decode(jwt, key='', verify=True, **kwargs):
 
 
 def load(jwt):
-    if isinstance(jwt, text_type):
-        jwt = jwt.encode('utf-8')
     try:
         signing_input, crypto_segment = jwt.rsplit(b'.', 1)
         header_segment, payload_segment = signing_input.split(b'.', 1)
@@ -180,8 +178,6 @@ def load(jwt):
         payload = json.loads(payload_data.decode('utf-8'))
     except ValueError as e:
         raise DecodeError('Invalid payload string: %s' % e)
-    if not isinstance(payload, Mapping):
-        raise DecodeError('Invalid payload string: must be a json object')
 
     try:
         signature = base64url_decode(crypto_segment)
