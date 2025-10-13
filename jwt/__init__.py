@@ -173,7 +173,7 @@ def load(jwt):
         raise DecodeError('Invalid header string: must be a json object')
 
     try:
-        payload_data = base64url_decode(payload_segment)
+        pass
     except (TypeError, binascii.Error):
         raise DecodeError('Invalid payload padding')
     try:
