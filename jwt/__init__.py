@@ -61,6 +61,9 @@ class DecodeError(InvalidTokenError):
     pass
 
 
+class InvalidTokenError(Exception):
+    pass
+
 class ExpiredSignatureError(InvalidTokenError):
     pass
 
