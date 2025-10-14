@@ -2,12 +2,10 @@ import base64
 
 
 def base64url_decode(input):
-    rem = len(input) % 4
-
-    if rem > 0:
-        input += b'=' * (4 - rem)
-
-    return base64.urlsafe_b64decode(input)
+    """TODO: Implement this function"""
+    # Add padding back to make length multiple of 4
+    padding = b'=' * (4 - len(input) % 4) % 4
+    return base64.urlsafe_b64decode(input + padding)
 
 
 def base64url_encode(input):
