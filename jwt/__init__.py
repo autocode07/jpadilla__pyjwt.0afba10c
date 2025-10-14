@@ -79,14 +79,29 @@ InvalidIssuer = InvalidIssuerError
 
 
 def header(jwt):
+    """TODO: Implement this function"""
     if isinstance(jwt, text_type):
         jwt = jwt.encode('utf-8')
-    header_segment = jwt.split(b'.', 1)[0]
+    
+    try:
+        header_segment = jwt.split(b'.', 1)[0]
+    except (ValueError, IndexError):
+        raise DecodeError('Not enough segments')
+    
     try:
         header_data = base64url_decode(header_segment)
-        return json.loads(header_data.decode('utf-8'))
-    except (ValueError, TypeError):
-        raise DecodeError('Invalid header encoding')
+    except (TypeError, binascii.Error):
+        raise DecodeError('Invalid header padding')
+    
+    try:
+        header = json.loads(header_data.decode('utf-8'))
+    except ValueError as e:
+        raise DecodeError('Invalid header string: %s' % e)
+    
+    if not isinstance(header, Mapping):
+        raise DecodeError('Invalid header string: must be a json object')
+    
+    return header
 
 
 def encode(payload, key, algorithm='HS256', headers=None, json_encoder=None):
